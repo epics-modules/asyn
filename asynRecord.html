@@ -1364,89 +1364,89 @@ scripting language.</p>
 ; Record 2 sends a message back to record 1 in binary.
 
 ; Record names
-rec1 = &#39;13LAB:serial2&#39;
-rec2 = &#39;13LAB:serial3&#39;
+rec1 = '13LAB:serial2'
+rec2 = '13LAB:serial3'
 recs = [rec1, rec2] ; Array with both record names
 ; Set up port parameters for both records:
 ;   19,200 baud, 8 data bits, 1 stop bit, no parity, no flow control
 ;   Timeout=1 second
 for i=0, 1 do begin
     rec = recs[i]
-    t = caput(rec+&#39;.BAUD&#39;, &#39;19200&#39;)
-    t = caput(rec+&#39;.DBIT&#39;, &#39;8&#39;)
-    t = caput(rec+&#39;.SBIT&#39;, &#39;1&#39;)
-    t = caput(rec+&#39;.PRTY&#39;, &#39;None&#39;)
-    t = caput(rec+&#39;.FCTL&#39;, &#39;None&#39;)
-    t = caput(rec+&#39;.TMOT&#39;, 1.0)
+    t = caput(rec+'.BAUD', '19200')
+    t = caput(rec+'.DBIT', '8')
+    t = caput(rec+'.SBIT', '1')
+    t = caput(rec+'.PRTY', 'None')
+    t = caput(rec+'.FCTL', 'None')
+    t = caput(rec+'.TMOT', 1.0)
 endfor
 
 ; Put record 1 in ASCII output mode, &lt;CR&gt; output delimiter,
 ;   binary input mode, no input delimiter
-t = caput(rec1+&#39;.OFMT&#39;, &#39;ASCII&#39;)
-t = caput(rec1+&#39;.OEOS&#39;, &#39;\r&#39;)
-t = caput(rec1+&#39;.IFMT&#39;, &#39;Binary&#39;)
-t = caput(rec1+&#39;.IEOS&#39;, &#39;&#39;)
+t = caput(rec1+'.OFMT', 'ASCII')
+t = caput(rec1+'.OEOS', '\r')
+t = caput(rec1+'.IFMT', 'Binary')
+t = caput(rec1+'.IEOS', '')
 ; Put a monitor on record 1 Binary input field
-t = casetmonitor(rec1+&#39;.BINP&#39;)
+t = casetmonitor(rec1+'.BINP')
 ; Clear the monitor by reading the value
-t = caget(rec1+&#39;.BINP&#39;, junk)
+t = caget(rec1+'.BINP', junk)
 
 ; Put record 2 in Binary output mode, no output delimiter
 ;   ASCII input mode, &lt;CR&gt; input delimiter
-t = caput(rec2+&#39;.OFMT&#39;, &#39;Binary&#39;)
-t = caput(rec2+&#39;.OEOS&#39;, &#39;&#39;)
-t = caput(rec2+&#39;.IFMT&#39;, &#39;ASCII&#39;)
-t = caput(rec2+&#39;.IEOS&#39;, &#39;\r&#39;)
+t = caput(rec2+'.OFMT', 'Binary')
+t = caput(rec2+'.OEOS', '')
+t = caput(rec2+'.IFMT', 'ASCII')
+t = caput(rec2+'.IEOS', '\r')
 
 ; Put record 2 in read transfer mode
-t = caput(rec2+&#39;.TMOD&#39;, &#39;Read&#39;)
+t = caput(rec2+'.TMOD', 'Read')
 ; Put a monitor on record2 ASCII input field
-t = casetmonitor(rec2+&#39;.AINP&#39;)
+t = casetmonitor(rec2+'.AINP')
 ; Clear the monitor by reading the value
-t = caget(rec2+&#39;.AINP&#39;, junk)
+t = caget(rec2+'.AINP', junk)
 
 ; Process record 2; this will cause it to wait for data
-t = caput(rec2+&#39;.PROC&#39;, 1)
+t = caput(rec2+'.PROC', 1)
 ; Put record 1 in Write transfer mode
-t = caput(rec1+&#39;.TMOD&#39;, &#39;Write&#39;)
+t = caput(rec1+'.TMOD', 'Write')
 ; Send a message to port 2
-message = &#39;Request data: &#39;+string(systime())
-print, &#39;Record 1 sent message: &#39; + message
-t = caput(rec1+&#39;.AOUT&#39;, message)
+message = 'Request data: '+string(systime())
+print, 'Record 1 sent message: ' + message
+t = caput(rec1+'.AOUT', message)
 
 ; Wait for monitor on record2 ASCII input field
-while (not cacheckmonitor(rec2+&#39;.AINP&#39;)) do wait, .1
+while (not cacheckmonitor(rec2+'.AINP')) do wait, .1
 ; Read data from record 2
-t = caget(rec2+&#39;.AINP&#39;, input)
-print, &#39;Got a message from record 1: &#39;, input
+t = caget(rec2+'.AINP', input)
+print, 'Got a message from record 1: ', input
 
 size=256
-; Put record 1 in read mode, expect &quot;size&quot; byte input
-t = caput(rec1+&#39;.TMOD&#39;, &#39;Read&#39;)
-t = caput(rec1+&#39;.NRRD&#39;, size)
+; Put record 1 in read mode, expect "size" byte input
+t = caput(rec1+'.TMOD', 'Read')
+t = caput(rec1+'.NRRD', size)
 ; Process record 1; this will cause it to wait for data
-t = caput(rec1+&#39;.PROC&#39;, &#39;1&#39;)
+t = caput(rec1+'.PROC', '1')
 
 ; Put record 2 in write mode
-t = caput(rec2+&#39;.TMOD&#39;, &#39;Write&#39;)
-; Send an 8 bit binary sin wave, &quot;size&quot; points long from
+t = caput(rec2+'.TMOD', 'Write')
+; Send an 8 bit binary sin wave, "size" points long from
 ; port 2 to port 1
 send_data = byte(sin(findgen(size)/5)*126 + 127)
-t = caput(rec2+&#39;.NOWT&#39;, size)
-t = caput(rec2+&#39;.BOUT&#39;, send_data)
+t = caput(rec2+'.NOWT', size)
+t = caput(rec2+'.BOUT', send_data)
 
 ; Wait for monitor on channel 1 binary input
-while (not cacheckmonitor(rec1+&#39;.BINP&#39;)) do wait, .1
+while (not cacheckmonitor(rec1+'.BINP')) do wait, .1
 
-; Record 1 should have received &quot;size&quot; bytes. Make sure NORD=size
-t = caget(rec1+&#39;.NORD&#39;, nord)
+; Record 1 should have received "size" bytes. Make sure NORD=size
+t = caget(rec1+'.NORD', nord)
 if (nord eq size) then $
-    print, &#39;Read array data OK&#39; $
+    print, 'Read array data OK' $
 else $
-    print, &#39;Error reading array data!&#39;
+    print, 'Error reading array data!'
 
 ; Read data from record 1
-t = caget(rec1+&#39;.BINP&#39;, rec_data, max=nord)
+t = caget(rec1+'.BINP', rec_data, max=nord)
 
 ; Plot it
 plot, rec_data
@@ -1478,65 +1478,65 @@ can be translated into your favorite scripting language.</p>
 if (n_elements(start) eq 0) then start=1
 if (n_elements(stop) eq 0) then stop=2500
 if (n_elements(chan) eq 0) then chan=1
-chan = &#39;CH&#39;+strtrim(chan,2)
+chan = 'CH'+strtrim(chan,2)
 
-aout = record + &#39;.AOUT&#39;
-binp = record + &#39;.BINP&#39;
-tmod = record + &#39;.TMOD&#39;
-ifmt = record + &#39;.IFMT&#39;
-binp = record + &#39;.BINP&#39;
-nord = record + &#39;.NORD&#39;
-tmot = record + &#39;.TMOT&#39;
-oeos = record + &#39;.OEOS&#39;
-ieos = record + &#39;.IEOS&#39;
+aout = record + '.AOUT'
+binp = record + '.BINP'
+tmod = record + '.TMOD'
+ifmt = record + '.IFMT'
+binp = record + '.BINP'
+nord = record + '.NORD'
+tmot = record + '.TMOT'
+oeos = record + '.OEOS'
+ieos = record + '.IEOS'
 
 ; Set the terminators to newline (assumes scope is set up this way)
-t = caput(oeos, &#39;\n&#39;, /wait)
-t = caput(ieos, &#39;\n&#39;, /wait)
+t = caput(oeos, '\n', /wait)
+t = caput(ieos, '\n', /wait)
 
 ; Set the transfer mode to write
-t = caput(tmod, &#39;Write&#39;, /wait)
+t = caput(tmod, 'Write', /wait)
 
 ; Set the encoding to positive binary, start and stop readout channels
-; Set the readout range.  Can&#39;t do as one command, exceed 40 characters
-command = &#39;DATA:ENC RPB; DATA:START &#39; + strtrim(start,2)
+; Set the readout range.  Can't do as one command, exceed 40 characters
+command = 'DATA:ENC RPB; DATA:START ' + strtrim(start,2)
 t = caput(aout, command, /wait)
-command = &#39;DATA:STOP &#39; + strtrim(stop,2)
+command = 'DATA:STOP ' + strtrim(stop,2)
 t = caput(aout, command, /wait)
 
 ;Set DATa:WIDth to 2
-;command = &#39;DATA:WIDTH 2&#39;
+;command = 'DATA:WIDTH 2'
 ;t = caput(aout, command, /wait)
 
 ;Set channel number
-command = &#39;DATA:SOURCE &#39;+ strtrim(chan,2)
+command = 'DATA:SOURCE '+ strtrim(chan,2)
 t = caput(aout, command, /wait)
 
 ; Set the input mode to hybrid. Large buffer but line-feed terminator
-t = caput(ifmt, &#39;Hybrid&#39;, /wait)
+t = caput(ifmt, 'Hybrid', /wait)
 
 
 ; Set the transfer mode to write/read
-t = caput(tmod, &#39;Write/Read&#39;, /wait)
+t = caput(tmod, 'Write/Read', /wait)
 
 ; Empirically the timeout needs to be about 5 seconds for
 ; 1024 channels with RS-232
 t = caput(tmot, 5.0)
 
 ; Read the scope
-t = caput(aout, &#39;Curve?&#39;, /wait)
+t = caput(aout, 'Curve?', /wait)
 
 ; Get the data
 t = caget(binp, data)
 
-; Check the number of bytes read.  See if it&#39;s what&#39;s expected
+; Check the number of bytes read.  See if it's what's expected
 n_data = stop-start+1
 n_header = 2 + strlen(strtrim(n_data, 2))
 n_checksum = 1
 n_expected = n_header + n_data + n_checksum
 t = caget(nord, n)
 if (n ne n_expected) then $
-   print, &#39;Scope returned:&#39;, n, $&#39; bytes, expected: &#39;, n_expected
+   print, 'Scope returned:', n, $' bytes, expected: ', n_expected
 
 ; The first n_header bytes are header, the last byte is checksum.
 ; Data are offset by 127, convert to long
@@ -1561,7 +1561,7 @@ end
 
   <div role="contentinfo">
     <p>&#169; Copyright 2023, Mark Rivers.
-      <span class="lastupdated">Last updated on 2026-July-30.
+      <span class="lastupdated">Last updated on 2026-December-15.
       </span></p>
   </div>
 

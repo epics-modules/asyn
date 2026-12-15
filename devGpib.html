@@ -204,20 +204,20 @@ to write your own device support. This section assumes that an instrument suppor
 is available.</p>
 <p>An EPICS record is connected to GPIB by the fields DTYP and INP or OUT.</p>
 <p>The DTYP field has the format:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span><span class="p">(</span><span class="n">DTYP</span><span class="p">,</span><span class="s2">&quot;&lt;device support name&gt;&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span><span class="p">(</span><span class="n">DTYP</span><span class="p">,</span><span class="s2">"&lt;device support name&gt;"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>where <cite>&lt;device support name&gt;</cite> is the name from a device database definition,
 i.e. a definition of the form:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">device</span><span class="p">(</span><span class="o">&lt;</span><span class="n">record</span> <span class="nb">type</span><span class="o">&gt;</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="o">&lt;</span><span class="n">dsetName</span><span class="o">&gt;</span><span class="p">,</span><span class="s2">&quot;&lt;device support name&gt;&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">device</span><span class="p">(</span><span class="o">&lt;</span><span class="n">record</span> <span class="nb">type</span><span class="o">&gt;</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="o">&lt;</span><span class="n">dsetName</span><span class="o">&gt;</span><span class="p">,</span><span class="s2">"&lt;device support name&gt;"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The INP or OUT field has the format:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span><span class="p">(</span><span class="n">INP</span><span class="p">,</span><span class="s2">&quot;#L&lt;link&gt; A&lt;addr&gt; @&lt;number&gt;&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span><span class="p">(</span><span class="n">INP</span><span class="p">,</span><span class="s2">"#L&lt;link&gt; A&lt;addr&gt; @&lt;number&gt;"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>or</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span><span class="s2">&quot;#L&lt;link&gt; A&lt;addr&gt; @&lt;number&gt;&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span><span class="s2">"#L&lt;link&gt; A&lt;addr&gt; @&lt;number&gt;"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>where</p>
@@ -253,14 +253,14 @@ If the implementer is nice, documentation like the following is provided:</p>
 </div>
 <p>If such documentation is not available, look at the device support itself for statements like:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Param</span> <span class="mi">12</span> <span class="o">*/</span>
-<span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_LI</span><span class="p">,</span> <span class="n">GPIBREAD</span><span class="p">,</span> <span class="n">IB_Q_LOW</span><span class="p">,</span> <span class="s2">&quot;*ESR?&quot;</span><span class="p">,</span>  <span class="s2">&quot;</span><span class="si">%ld</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span>
+<span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_LI</span><span class="p">,</span> <span class="n">GPIBREAD</span><span class="p">,</span> <span class="n">IB_Q_LOW</span><span class="p">,</span> <span class="s2">"*ESR?"</span><span class="p">,</span>  <span class="s2">"</span><span class="si">%ld</span><span class="s2">"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span>
   <span class="n">The</span> <span class="n">above</span> <span class="n">states</span> <span class="n">that</span> <span class="o">@</span><span class="mi">12</span> <span class="ow">is</span> <span class="n">a</span> <span class="n">GPIB</span> <span class="n">read</span> <span class="n">command</span> <span class="n">via</span> <span class="n">a</span> <span class="n">longin</span> <span class="n">record</span><span class="o">.</span> <span class="n">Thus</span> <span class="n">the</span> <span class="n">record</span>
   <span class="n">definition</span> <span class="n">would</span> <span class="n">be</span><span class="p">:</span>
   <span class="p">::</span>
-<span class="n">record</span><span class="p">(</span><span class="n">longin</span><span class="p">,</span><span class="s2">&quot;&lt;name&gt;&quot;</span><span class="p">)</span> <span class="p">{</span>
-    <span class="n">field</span><span class="p">(</span><span class="n">DTYP</span><span class="p">,</span><span class="s2">&quot;&lt;device support name&gt;&quot;</span><span class="p">)</span>
+<span class="n">record</span><span class="p">(</span><span class="n">longin</span><span class="p">,</span><span class="s2">"&lt;name&gt;"</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">field</span><span class="p">(</span><span class="n">DTYP</span><span class="p">,</span><span class="s2">"&lt;device support name&gt;"</span><span class="p">)</span>
     <span class="o">...</span>
-    <span class="n">field</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span><span class="s2">&quot;#L&lt;link&gt; A&lt;addr&gt; @12&quot;</span><span class="p">)</span>
+    <span class="n">field</span><span class="p">(</span><span class="n">OUT</span><span class="p">,</span><span class="s2">"#L&lt;link&gt; A&lt;addr&gt; @12"</span><span class="p">)</span>
     <span class="o">...</span>
 <span class="p">}</span>
 </pre></div>
@@ -274,7 +274,7 @@ If the implementer is nice, documentation like the following is provided:</p>
 <p>In order to have these commands available, <cite>devGpib.dbd</cite> must be included
 as part of the applications` xxxInclude.dbd` file.</p>
 <p>A report of all devGpib devices can be generated via the command:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">dbior</span><span class="p">(</span><span class="s2">&quot;devGpib&quot;</span><span class="p">,</span><span class="n">level</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">dbior</span><span class="p">(</span><span class="s2">"devGpib"</span><span class="p">,</span><span class="n">level</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Three timeouts are defined:</p>
@@ -319,7 +319,7 @@ must be created.</p>
 <section id="device-dbd-definition">
 <h3>Device DBD Definition<a class="headerlink" href="#device-dbd-definition" title="Link to this heading"></a></h3>
 <p>For each instrument support module, device definitions must be defined:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">device</span><span class="p">(</span><span class="o">&lt;</span><span class="n">record</span> <span class="nb">type</span><span class="o">&gt;</span><span class="p">,</span><span class="o">&lt;</span><span class="n">link</span> <span class="nb">type</span><span class="o">&gt;</span><span class="p">,</span><span class="o">&lt;</span><span class="n">DSET</span> <span class="n">name</span><span class="o">&gt;</span><span class="p">,</span><span class="s2">&quot;&lt;DTYP name&gt;&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">device</span><span class="p">(</span><span class="o">&lt;</span><span class="n">record</span> <span class="nb">type</span><span class="o">&gt;</span><span class="p">,</span><span class="o">&lt;</span><span class="n">link</span> <span class="nb">type</span><span class="o">&gt;</span><span class="p">,</span><span class="o">&lt;</span><span class="n">DSET</span> <span class="n">name</span><span class="o">&gt;</span><span class="p">,</span><span class="s2">"&lt;DTYP name&gt;"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>where</p>
@@ -345,16 +345,16 @@ support code.</p></td>
 </tbody>
 </table>
 <p>For example, the definitions for the test supplied with devGpib are:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">device</span><span class="p">(</span><span class="n">ai</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devAiTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">ao</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devAoTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">bi</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devBiTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">bo</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devBoTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">longin</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devLiTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">longout</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devLoTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">mbbi</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devMbbiTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">mbbo</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devMbboTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">stringin</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devSiTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
-<span class="n">device</span><span class="p">(</span><span class="n">stringout</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devSoTestGpib</span><span class="p">,</span><span class="s2">&quot;GPIB Test&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">device</span><span class="p">(</span><span class="n">ai</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devAiTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">ao</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devAoTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">bi</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devBiTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">bo</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devBoTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">longin</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devLiTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">longout</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devLoTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">mbbi</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devMbbiTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">mbbo</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devMbboTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">stringin</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devSiTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
+<span class="n">device</span><span class="p">(</span><span class="n">stringout</span><span class="p">,</span><span class="n">GPIB_IO</span><span class="p">,</span><span class="n">devSoTestGpib</span><span class="p">,</span><span class="s2">"GPIB Test"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>For more information about device support, and also how to define INP or OUT links
@@ -391,19 +391,19 @@ flag, an init_ai routine, and custom conversion functions (optional.).</p>
 <span class="c1">#define TIMEWINDOW  2.0</span>
 <span class="o">...</span>
 <span class="o">/*</span> <span class="n">Strings</span> <span class="n">used</span> <span class="n">by</span> <span class="n">the</span> <span class="n">init</span> <span class="n">routines</span> <span class="n">to</span> <span class="n">fill</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">znam</span><span class="p">,</span><span class="n">onam</span><span class="p">,</span><span class="o">...</span> <span class="ow">in</span> <span class="n">BI</span> <span class="ow">and</span> <span class="n">BO</span><span class="o">*/</span>
-<span class="n">static</span>  <span class="n">char</span>    <span class="o">*</span><span class="n">offOnList</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;Off&quot;</span><span class="p">,</span> <span class="s2">&quot;On&quot;</span> <span class="p">};</span>
+<span class="n">static</span>  <span class="n">char</span>    <span class="o">*</span><span class="n">offOnList</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Off"</span><span class="p">,</span> <span class="s2">"On"</span> <span class="p">};</span>
 <span class="n">static</span>  <span class="n">struct</span>  <span class="n">devGpibNames</span>   <span class="n">offOn</span> <span class="o">=</span> <span class="p">{</span> <span class="mi">2</span><span class="p">,</span> <span class="n">offOnList</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="p">};</span>
 
-<span class="n">static</span> <span class="n">char</span>  <span class="o">*</span><span class="n">initNamesList</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;Init&quot;</span><span class="p">,</span><span class="s2">&quot;Init&quot;</span> <span class="p">};</span>
+<span class="n">static</span> <span class="n">char</span>  <span class="o">*</span><span class="n">initNamesList</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Init"</span><span class="p">,</span><span class="s2">"Init"</span> <span class="p">};</span>
 <span class="n">static</span> <span class="n">struct</span> <span class="n">devGpibNames</span> <span class="n">initNames</span> <span class="o">=</span> <span class="p">{</span> <span class="mi">2</span><span class="p">,</span><span class="n">initNamesList</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span> <span class="p">};</span>
 <span class="o">/*</span> <span class="n">example</span> <span class="n">EFAST</span> <span class="n">table</span> <span class="o">*/</span>
-<span class="n">static</span> <span class="n">char</span> <span class="o">*</span><span class="n">userOffOn</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;USER OFF;&quot;</span><span class="p">,</span> <span class="s2">&quot;USER ON;&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">};</span>
+<span class="n">static</span> <span class="n">char</span> <span class="o">*</span><span class="n">userOffOn</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"USER OFF;"</span><span class="p">,</span> <span class="s2">"USER ON;"</span><span class="p">,</span> <span class="mi">0</span><span class="p">};</span>
 
 <span class="o">/*</span> <span class="n">Array</span> <span class="n">of</span> <span class="n">structures</span> <span class="n">that</span> <span class="n">define</span> <span class="nb">all</span> <span class="n">GPIB</span> <span class="n">messages</span> <span class="o">*/</span>
 <span class="n">static</span> <span class="n">struct</span> <span class="n">gpibCmd</span> <span class="n">gpibCmds</span><span class="p">[]</span> <span class="o">=</span>
 <span class="p">{</span>
   <span class="o">/*</span> <span class="n">Param</span> <span class="mi">0</span> <span class="o">*/</span>
-  <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_BO</span><span class="p">,</span><span class="n">GPIBCMD</span><span class="p">,</span><span class="n">IB_Q_HIGH</span><span class="p">,</span><span class="s2">&quot;init&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="n">NULL</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">NULL</span><span class="p">,</span><span class="o">&amp;</span><span class="n">initNames</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
+  <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_BO</span><span class="p">,</span><span class="n">GPIBCMD</span><span class="p">,</span><span class="n">IB_Q_HIGH</span><span class="p">,</span><span class="s2">"init"</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="n">NULL</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">NULL</span><span class="p">,</span><span class="o">&amp;</span><span class="n">initNames</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
   <span class="o">/*</span> <span class="n">Param</span> <span class="mi">1</span> <span class="o">*/</span>
   <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_BO</span><span class="p">,</span> <span class="n">GPIBEFASTO</span><span class="p">,</span> <span class="n">IB_Q_HIGH</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">userOffOn</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">offOn</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span>
   <span class="o">/*</span> <span class="n">definitions</span> <span class="k">for</span> <span class="n">other</span> <span class="n">parameters</span> <span class="n">follow</span><span class="o">*/</span>
@@ -414,7 +414,7 @@ flag, an init_ai routine, and custom conversion functions (optional.).</p>
 <span class="n">static</span> <span class="n">long</span> <span class="n">init_ai</span><span class="p">(</span><span class="nb">int</span> <span class="n">parm</span><span class="p">)</span>
 <span class="p">{</span>
     <span class="k">if</span><span class="p">(</span><span class="n">parm</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span>  <span class="p">{</span>
-        <span class="n">devSupParms</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;devSkeletonGpib&quot;</span><span class="p">;</span>
+        <span class="n">devSupParms</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"devSkeletonGpib"</span><span class="p">;</span>
         <span class="n">devSupParms</span><span class="o">.</span><span class="n">gpibCmds</span> <span class="o">=</span> <span class="n">gpibCmds</span><span class="p">;</span>
         <span class="n">devSupParms</span><span class="o">.</span><span class="n">numparams</span> <span class="o">=</span> <span class="n">NUMPARAMS</span><span class="p">;</span>
         <span class="n">devSupParms</span><span class="o">.</span><span class="n">timeout</span> <span class="o">=</span> <span class="n">TIMEOUT</span><span class="p">;</span>
@@ -464,7 +464,7 @@ to the user via the &#64;&lt;number&gt; portion of an INP or OUT field.</p>
 </div>
 <p>This example defines a single command. A database record using this definition must
 define field OUT as</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span><span class="p">(</span><span class="n">OUT</span><span class="p">,,</span><span class="s2">&quot;#L&lt;link&gt; A&lt;addr&gt; @0&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span><span class="p">(</span><span class="n">OUT</span><span class="p">,,</span><span class="s2">"#L&lt;link&gt; A&lt;addr&gt; @0"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>gpibCmd is</p>
@@ -542,7 +542,7 @@ conversion function is present.</p>
 routine finds an error, it should do the following:</p>
 <ul>
 <li><p>Generate an error message as follows:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">epicsSnprintf</span><span class="p">(</span><span class="n">pasynUser</span><span class="o">-&gt;</span><span class="n">errorMessage</span><span class="p">,</span><span class="n">pasynUser</span><span class="o">-&gt;</span><span class="n">errorMessageSize</span><span class="p">,</span> <span class="s2">&quot;&lt;format&gt;&quot;</span><span class="p">,</span><span class="o">...</span><span class="p">);</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">epicsSnprintf</span><span class="p">(</span><span class="n">pasynUser</span><span class="o">-&gt;</span><span class="n">errorMessage</span><span class="p">,</span><span class="n">pasynUser</span><span class="o">-&gt;</span><span class="n">errorMessageSize</span><span class="p">,</span> <span class="s2">"&lt;format&gt;"</span><span class="p">,</span><span class="o">...</span><span class="p">);</span>
 </pre></div>
 </div>
 </li>
@@ -889,8 +889,8 @@ Efast tables specify such strings. Simply specify the string value for each of t
 possible states of the VAL field of the record.</p>
 <p>The format of an efast table is:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="n">char</span>  <span class="o">*</span><span class="n">tableName</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;OFF&quot;</span><span class="p">,</span>    <span class="o">/*</span> <span class="n">when</span> <span class="n">VAL</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">*/</span>
-    <span class="s2">&quot;ON&quot;</span><span class="p">,</span>    <span class="o">/*</span> <span class="n">when</span> <span class="n">VAL</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*/</span>
+    <span class="s2">"OFF"</span><span class="p">,</span>    <span class="o">/*</span> <span class="n">when</span> <span class="n">VAL</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">*/</span>
+    <span class="s2">"ON"</span><span class="p">,</span>    <span class="o">/*</span> <span class="n">when</span> <span class="n">VAL</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*/</span>
     <span class="mi">0</span>        <span class="o">/*</span> <span class="nb">list</span> <span class="n">terminator</span> <span class="o">*/</span>
 <span class="p">};</span>
 </pre></div>
@@ -900,7 +900,7 @@ possible states of the VAL field of the record.</p>
 </pre></div>
 </div>
 <p>For an input entry, it would look like this:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_BI</span><span class="p">,</span> <span class="n">GPIBEFASTI</span><span class="p">,</span> <span class="n">IB_Q_HIGH</span><span class="p">,</span> <span class="s2">&quot;&lt;command&gt;&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tableName</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_BI</span><span class="p">,</span> <span class="n">GPIBEFASTI</span><span class="p">,</span> <span class="n">IB_Q_HIGH</span><span class="p">,</span> <span class="s2">"&lt;command&gt;"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tableName</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span>
 </pre></div>
 </div>
 <p>The efast table MUST be 0 terminated.</p>
@@ -921,8 +921,8 @@ if a device returns something like “ON;XOFF;9600” or “OFF;XOFF;9600” in 
 to a status check, and you wish to know if the first field is either “OFF” or “ON”,
 your efast table could look like this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="n">char</span> <span class="o">*</span><span class="n">statCheck</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
-  <span class="s2">&quot;OFF&quot;</span><span class="p">,</span>      <span class="o">/*</span> <span class="nb">set</span> <span class="n">RVAL</span> <span class="n">to</span> <span class="mi">0</span> <span class="o">*/</span>
-  <span class="s2">&quot;ON&quot;</span><span class="p">,</span>      <span class="o">/*</span> <span class="nb">set</span> <span class="n">RVAL</span> <span class="n">to</span> <span class="mi">1</span> <span class="o">*/</span>
+  <span class="s2">"OFF"</span><span class="p">,</span>      <span class="o">/*</span> <span class="nb">set</span> <span class="n">RVAL</span> <span class="n">to</span> <span class="mi">0</span> <span class="o">*/</span>
+  <span class="s2">"ON"</span><span class="p">,</span>      <span class="o">/*</span> <span class="nb">set</span> <span class="n">RVAL</span> <span class="n">to</span> <span class="mi">1</span> <span class="o">*/</span>
   <span class="mi">0</span><span class="p">};</span>     <span class="o">/*</span> <span class="nb">list</span> <span class="n">terminator</span> <span class="o">*/</span>
 </pre></div>
 </div>
@@ -951,11 +951,11 @@ values to choice fields that have not been assigned values. These name tables ha
 <p>To use a name table, the address of the table must be put into <cite>pdevGpibNames</cite>
 of the parameter table. The table format for a multibit record type looks like this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="n">char</span> <span class="o">*</span><span class="n">tABCDList</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;T&quot;</span><span class="p">,</span>                 <span class="o">/*</span> <span class="n">zrst</span><span class="o">*/</span>
-    <span class="s2">&quot;A&quot;</span><span class="p">,</span>                 <span class="o">/*</span> <span class="n">onst</span> <span class="o">*/</span>
-    <span class="s2">&quot;B&quot;</span><span class="p">,</span>                 <span class="o">/*</span> <span class="n">twst</span> <span class="o">*/</span>
-    <span class="s2">&quot;C&quot;</span><span class="p">,</span>                 <span class="o">/*</span> <span class="n">thst</span> <span class="o">*/</span>
-    <span class="s2">&quot;D&quot;</span><span class="p">};</span>                <span class="o">/*</span> <span class="n">frst</span> <span class="o">*/</span>
+    <span class="s2">"T"</span><span class="p">,</span>                 <span class="o">/*</span> <span class="n">zrst</span><span class="o">*/</span>
+    <span class="s2">"A"</span><span class="p">,</span>                 <span class="o">/*</span> <span class="n">onst</span> <span class="o">*/</span>
+    <span class="s2">"B"</span><span class="p">,</span>                 <span class="o">/*</span> <span class="n">twst</span> <span class="o">*/</span>
+    <span class="s2">"C"</span><span class="p">,</span>                 <span class="o">/*</span> <span class="n">thst</span> <span class="o">*/</span>
+    <span class="s2">"D"</span><span class="p">};</span>                <span class="o">/*</span> <span class="n">frst</span> <span class="o">*/</span>
 
 <span class="n">static</span> <span class="n">unsigned</span> <span class="n">long</span> <span class="n">tABCDVal</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
     <span class="mi">1</span><span class="p">,</span>                  <span class="o">/*</span> <span class="n">zrvl</span> <span class="o">*/</span>
@@ -973,8 +973,8 @@ of the parameter table. The table format for a multibit record type looks like t
 </div>
 <p>The table format for a binary record type looks like this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="n">char</span> <span class="o">*</span><span class="n">disableEnableList</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;Disable&quot;</span><span class="p">,</span>          <span class="o">/*</span> <span class="n">znam</span> <span class="o">*/</span>
-    <span class="s2">&quot;Enable&quot;</span> <span class="p">};</span>         <span class="o">/*</span> <span class="n">onam</span> <span class="o">*/</span>
+    <span class="s2">"Disable"</span><span class="p">,</span>          <span class="o">/*</span> <span class="n">znam</span> <span class="o">*/</span>
+    <span class="s2">"Enable"</span> <span class="p">};</span>         <span class="o">/*</span> <span class="n">onam</span> <span class="o">*/</span>
 
 <span class="n">static</span> <span class="n">devGpibNames</span> <span class="n">disableEnable</span> <span class="o">=</span> <span class="p">{</span>
     <span class="mi">2</span><span class="p">,</span>                  <span class="o">/*</span> <span class="n">number</span> <span class="n">of</span> <span class="n">elements</span> <span class="o">*/</span>
@@ -1003,7 +1003,7 @@ in if the database designer has assigned them values.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="n">long</span> <span class="n">init_ai</span><span class="p">(</span><span class="nb">int</span> <span class="n">parm</span><span class="p">)</span>
 <span class="p">{</span>
     <span class="k">if</span><span class="p">(</span><span class="n">parm</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">devSupParms</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;devSkeletonGpib&quot;</span><span class="p">;</span>
+        <span class="n">devSupParms</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"devSkeletonGpib"</span><span class="p">;</span>
         <span class="n">devSupParms</span><span class="o">.</span><span class="n">gpibCmds</span> <span class="o">=</span> <span class="n">gpibCmds</span><span class="p">;</span>
         <span class="n">devSupParms</span><span class="o">.</span><span class="n">numparams</span> <span class="o">=</span> <span class="n">NUMPARAMS</span><span class="p">;</span>
         <span class="n">devSupParms</span><span class="o">.</span><span class="n">timeout</span> <span class="o">=</span> <span class="n">TIMEOUT</span><span class="p">;</span>
@@ -1117,11 +1117,11 @@ is how much is done by devGpib support and how much is done by the instrument su
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="n">struct</span> <span class="n">gpibCmd</span> <span class="n">gpibCmds</span><span class="p">[]</span> <span class="o">=</span>
 <span class="p">{</span>
   <span class="o">/*</span> <span class="n">Param</span> <span class="mi">0</span> <span class="o">*/</span>
-  <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_SI</span><span class="p">,</span><span class="n">GPIBREAD</span><span class="p">,</span><span class="n">IB_Q_LOW</span><span class="p">,</span><span class="s2">&quot;*IDN?&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
+  <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_SI</span><span class="p">,</span><span class="n">GPIBREAD</span><span class="p">,</span><span class="n">IB_Q_LOW</span><span class="p">,</span><span class="s2">"*IDN?"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
   <span class="o">/*</span> <span class="n">Param</span> <span class="mi">1</span> <span class="n">simple</span> <span class="n">convert</span>   <span class="o">*/</span>
-  <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_SI</span><span class="p">,</span><span class="n">GPIBREAD</span><span class="p">,</span><span class="n">IB_Q_LOW</span><span class="p">,</span><span class="s2">&quot;*IDN?&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="n">readString</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
+  <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_SI</span><span class="p">,</span><span class="n">GPIBREAD</span><span class="p">,</span><span class="n">IB_Q_LOW</span><span class="p">,</span><span class="s2">"*IDN?"</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="n">readString</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
   <span class="o">/*</span> <span class="n">Param</span> <span class="mi">2</span><span class="p">,</span><span class="n">example</span> <span class="n">of</span> <span class="n">GPIBCVTIO</span> <span class="o">*/</span>
-  <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_SI</span><span class="p">,</span><span class="n">GPIBCVTIO</span><span class="p">,</span><span class="n">IB_Q_LOW</span><span class="p">,</span><span class="s2">&quot;*IDN?&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="n">readCvtio</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
+  <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_SI</span><span class="p">,</span><span class="n">GPIBCVTIO</span><span class="p">,</span><span class="n">IB_Q_LOW</span><span class="p">,</span><span class="s2">"*IDN?"</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="n">readCvtio</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
   <span class="o">/*</span> <span class="n">Param</span> <span class="mi">3</span> <span class="o">*/</span>
   <span class="p">{</span><span class="o">&amp;</span><span class="n">DSET_SO</span><span class="p">,</span><span class="n">GPIBWRITE</span><span class="p">,</span><span class="n">IB_Q_LOW</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
   <span class="o">/*</span> <span class="n">Param</span> <span class="mi">4</span> <span class="n">simple</span> <span class="n">convert</span>   <span class="o">*/</span>
@@ -1177,29 +1177,29 @@ static int readCvtio(gpibDpvt *pgpibDpvt,int P1, int P2, char **P3)
         pgpibCmd-&gt;cmd,lenmsg,&amp;nchars);
     if(nchars==lenmsg) {
         asynPrintIO(pasynUser,ASYN_TRACEIO_DEVICE,pgpibCmd-&gt;cmd,nchars,
-                                            &quot;%s readCvtio\n&quot;,precord-&gt;name);
+                                            "%s readCvtio\n",precord-&gt;name);
     } else {
         asynPrint(pasynUser,ASYN_TRACE_ERROR,
-            &quot;%s write status \&quot;%s\&quot; requested %d but sent %d bytes\n&quot;,
+            "%s write status \"%s\" requested %d but sent %d bytes\n",
                 precord-&gt;name,pasynUser-&gt;errorMessage,lenmsg,nchars);
             return -1;
     }
     if(!pgpibDpvt-&gt;msg) {
         asynPrint(pasynUser,ASYN_TRACE_ERROR,
-            &quot;%s pgpibDpvt-&gt;msg is null\n&quot;,precord-&gt;name);
+            "%s pgpibDpvt-&gt;msg is null\n",precord-&gt;name);
         nchars = 0; return -1;
     } else {
         status = pasynOctet-&gt;read(asynOctetPvt,pasynUser,
             pgpibDpvt-&gt;msg,pgpibCmd-&gt;msgLen,&amp;nchars,0);
     }
-    asynPrint(pasynUser,ASYN_TRACE_FLOW,&quot;%s readCvtio nchars %d\n&quot;,
+    asynPrint(pasynUser,ASYN_TRACE_FLOW,"%s readCvtio nchars %d\n",
         precord-&gt;name,nchars);
     if(nchars &gt; 0) {
         asynPrintIO(pasynUser,ASYN_TRACEIO_DEVICE,pgpibDpvt-&gt;msg,nchars,
-            &quot;%s readCvtio\n&quot;,precord-&gt;name);
+            "%s readCvtio\n",precord-&gt;name);
     } else {
         asynPrint(pasynUser,ASYN_TRACE_ERROR,
-            &quot;%s read status \&quot;%s\&quot; nin %d\n&quot;,
+            "%s read status \"%s\" nin %d\n",
             precord-&gt;name, pasynUser-&gt;errorMessage,nchars);
         pgpibDpvt-&gt;msgInputLen = 0;
         return -1;
@@ -1216,11 +1216,11 @@ static int writeString(gpibDpvt *pgpibDpvt,int P1, int P2, char **P3)
     stringoutRecord *precord = (stringoutRecord*)pgpibDpvt-&gt;precord;
     int            nchars;
     gpibCmd *pgpibCmd = gpibCmdGet(pgpibDpvt);
-    char *format = (pgpibCmd-&gt;format) ? pgpibCmd-&gt;format : &quot;%s&quot;;
+    char *format = (pgpibCmd-&gt;format) ? pgpibCmd-&gt;format : "%s";
 
     if(!pgpibDpvt-&gt;msg) {
         asynPrint(pasynUser,ASYN_TRACE_ERROR,
-            &quot;%s no msg buffer. Must define gpibCmd.msgLen &gt; 0.\n&quot;,
+            "%s no msg buffer. Must define gpibCmd.msgLen &gt; 0.\n",
             precord-&gt;name);
         recGblSetSevr(precord,WRITE_ALARM, INVALID_ALARM);
         return -1;
@@ -1228,12 +1228,12 @@ static int writeString(gpibDpvt *pgpibDpvt,int P1, int P2, char **P3)
     nchars = epicsSnprintf(pgpibDpvt-&gt;msg,pgpibCmd-&gt;msgLen,format,precord-&gt;val);
     if(nchars&gt;pgpibCmd-&gt;msgLen) {
         asynPrint(pasynUser,ASYN_TRACE_ERROR,
-            &quot;%s msg buffer too small. msgLen %d message length %d\n&quot;,
+            "%s msg buffer too small. msgLen %d message length %d\n",
             precord-&gt;name,pgpibCmd-&gt;msgLen,nchars);
         recGblSetSevr(precord,WRITE_ALARM, INVALID_ALARM);
         return -1;
     }
-    asynPrint(pasynUser,ASYN_TRACE_FLOW,&quot;%s writeMsgString\n&quot;,precord-&gt;name);
+    asynPrint(pasynUser,ASYN_TRACE_FLOW,"%s writeMsgString\n",precord-&gt;name);
     return nchars;
 }
 
@@ -1252,10 +1252,10 @@ static int writeCvtio(gpibDpvt *pgpibDpvt,int P1, int P2, char **P3)
         pgpibDpvt-&gt;msg,lenmsg,&amp;nsent);
     if(nsent==lenmsg) {
         asynPrintIO(pasynUser,ASYN_TRACEIO_DEVICE,pgpibDpvt-&gt;msg,lenmsg,
-                                            &quot;%s writeCvtio\n&quot;,precord-&gt;name);
+                                            "%s writeCvtio\n",precord-&gt;name);
     } else {
         asynPrint(pasynUser,ASYN_TRACE_ERROR,
-            &quot;%s write status \&quot;%s\&quot; requested %d but sent %d bytes\n&quot;,
+            "%s write status \"%s\" requested %d but sent %d bytes\n",
                 precord-&gt;name,pasynUser-&gt;errorMessage,lenmsg,nsent);
             return -1;
     }
@@ -1569,9 +1569,9 @@ is no telling how fast the device will be pushed.</p>
  <span class="n">SOFTWARE</span> <span class="n">LICENSE</span> <span class="n">AGREEMENT</span>
  <span class="n">Software</span><span class="p">:</span> <span class="n">asynDriver</span>
 
- <span class="mf">1.</span> <span class="n">The</span> <span class="s2">&quot;Software&quot;</span><span class="p">,</span> <span class="n">below</span><span class="p">,</span> <span class="n">refers</span> <span class="n">to</span> <span class="n">asynDriver</span> <span class="p">(</span><span class="ow">in</span> <span class="n">either</span> <span class="n">source</span> <span class="n">code</span><span class="p">,</span> <span class="ow">or</span>
+ <span class="mf">1.</span> <span class="n">The</span> <span class="s2">"Software"</span><span class="p">,</span> <span class="n">below</span><span class="p">,</span> <span class="n">refers</span> <span class="n">to</span> <span class="n">asynDriver</span> <span class="p">(</span><span class="ow">in</span> <span class="n">either</span> <span class="n">source</span> <span class="n">code</span><span class="p">,</span> <span class="ow">or</span>
     <span class="n">binary</span> <span class="n">form</span> <span class="ow">and</span> <span class="n">accompanying</span> <span class="n">documentation</span><span class="p">)</span><span class="o">.</span> <span class="n">Each</span> <span class="n">licensee</span> <span class="ow">is</span>
-    <span class="n">addressed</span> <span class="k">as</span> <span class="s2">&quot;you&quot;</span> <span class="ow">or</span> <span class="s2">&quot;Licensee.&quot;</span>
+    <span class="n">addressed</span> <span class="k">as</span> <span class="s2">"you"</span> <span class="ow">or</span> <span class="s2">"Licensee."</span>
 
  <span class="mf">2.</span> <span class="n">The</span> <span class="n">copyright</span> <span class="n">holders</span> <span class="n">shown</span> <span class="n">above</span> <span class="ow">and</span> <span class="n">their</span> <span class="n">third</span><span class="o">-</span><span class="n">party</span> <span class="n">licensors</span>
     <span class="n">hereby</span> <span class="n">grant</span> <span class="n">Licensee</span> <span class="n">a</span> <span class="n">royalty</span><span class="o">-</span><span class="n">free</span> <span class="n">nonexclusive</span> <span class="n">license</span><span class="p">,</span> <span class="n">subject</span> <span class="n">to</span>
@@ -1605,7 +1605,7 @@ is no telling how fast the device will be pushed.</p>
     <span class="n">software</span> <span class="n">to</span> <span class="n">reproduce</span><span class="p">,</span> <span class="n">prepare</span> <span class="n">derivative</span> <span class="n">works</span><span class="p">,</span> <span class="ow">and</span> <span class="n">perform</span> <span class="n">publicly</span>
     <span class="ow">and</span> <span class="n">display</span> <span class="n">publicly</span><span class="o">.</span>
 
- <span class="mf">6.</span> <span class="n">WARRANTY</span> <span class="n">DISCLAIMER</span><span class="o">.</span> <span class="n">THE</span> <span class="n">SOFTWARE</span> <span class="n">IS</span> <span class="n">SUPPLIED</span> <span class="s2">&quot;AS IS&quot;</span> <span class="n">WITHOUT</span> <span class="n">WARRANTY</span>
+ <span class="mf">6.</span> <span class="n">WARRANTY</span> <span class="n">DISCLAIMER</span><span class="o">.</span> <span class="n">THE</span> <span class="n">SOFTWARE</span> <span class="n">IS</span> <span class="n">SUPPLIED</span> <span class="s2">"AS IS"</span> <span class="n">WITHOUT</span> <span class="n">WARRANTY</span>
     <span class="n">OF</span> <span class="n">ANY</span> <span class="n">KIND</span><span class="o">.</span> <span class="n">THE</span> <span class="n">COPYRIGHT</span> <span class="n">HOLDERS</span><span class="p">,</span> <span class="n">THEIR</span> <span class="n">THIRD</span> <span class="n">PARTY</span> <span class="n">LICENSORS</span><span class="p">,</span> <span class="n">THE</span>
     <span class="n">UNITED</span> <span class="n">STATES</span><span class="p">,</span> <span class="n">THE</span> <span class="n">UNITED</span> <span class="n">STATES</span> <span class="n">DEPARTMENT</span> <span class="n">OF</span> <span class="n">ENERGY</span><span class="p">,</span> <span class="n">AND</span> <span class="n">THEIR</span>
     <span class="n">EMPLOYEES</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="n">DISCLAIM</span> <span class="n">ANY</span> <span class="n">WARRANTIES</span><span class="p">,</span> <span class="n">EXPRESS</span> <span class="n">OR</span> <span class="n">IMPLIED</span><span class="p">,</span> <span class="n">INCLUDING</span>
@@ -1643,7 +1643,7 @@ is no telling how fast the device will be pushed.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2023, Mark Rivers.
-      <span class="lastupdated">Last updated on 2026-July-30.
+      <span class="lastupdated">Last updated on 2026-December-15.
       </span></p>
   </div>
 
