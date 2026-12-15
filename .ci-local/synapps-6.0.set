@@ -1,6 +1,10 @@
 SNCSEQ=R2-2-5
+SNCSEQ_REPOURL=https://github.com/epics-modules/sequencer.git
 SSCAN=R2-11-1
 CALC=R3-7-1
 IPAC=2.15
 
 BASE=3.15
+
+# This sequencer version and other old dependencies need older C standards with GCC 15
+BASE_HOOK=.ci-local/base-gnu17.py

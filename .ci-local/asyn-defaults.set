@@ -1,0 +1,6 @@
+# Dependencies for jobs that do not use a synApps setup
+# (everything not set here comes from the ci-scripts defaults.set)
+
+# Sequencer R2-2-10 is the first release that builds with GCC 15 (C23)
+SNCSEQ=R2-2-10
+SNCSEQ_REPOURL=https://github.com/epics-modules/sequencer.git

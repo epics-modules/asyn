@@ -34,7 +34,8 @@ jobs:
       CMP: ${{ matrix.cmp }}
       BCFG: ${{ matrix.configuration }}
       BASE: ${{ matrix.base }}
-      SET: ${{ matrix.deps }}
+      SET: ${{ matrix.deps || 'asyn-defaults' }}
+      BASE_HOOK: ${{ matrix.basehook }}
       CI_CROSS_TARGETS: ${{ matrix.cross }}
       TEST: ${{ matrix.test }}
 
@@ -60,12 +61,16 @@ jobs:
             cmp: gcc
             configuration: default
             base: "3.15"
+            # Base 3.15 needs older C standards with GCC 15
+            basehook: .ci-local/base-gnu17.py
 
           - name: Linux Base3.15 static
             os: ubuntu-latest
             cmp: gcc
             configuration: static
             base: "3.15"
+            # Base 3.15 needs older C standards with GCC 15
+            basehook: .ci-local/base-gnu17.py
 
           - name: Linux Base7.0 synapps-6.3
             os: ubuntu-latest
@@ -97,6 +102,8 @@ jobs:
             cmp: gcc
             configuration: default
             base: "3.15"
+            # Base 3.15 needs older C standards with GCC 15
+            basehook: .ci-local/base-gnu17.py
 
           - name: MacOS Base7.0
             os: macos-latest
