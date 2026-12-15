@@ -704,7 +704,24 @@ connectIt(void *drvPvt, asynUser *pasynUser)
      * Must open in non-blocking mode in case carrier detect is not
      * present and we plan to use the line in CLOCAL mode.
      */
-    if ((tty->fd = open(tty->serialDeviceName, O_RDWR|O_NOCTTY|O_NONBLOCK, 0)) < 0) {
+    {
+        const char *openName = tty->serialDeviceName;
+#ifdef __rtems__
+        char devPath[256];
+        /* Match RTEMS device registration for vxWorks-style flat names. */
+        if (openName[0] != '/') {
+            if (epicsSnprintf(devPath, sizeof devPath, "/dev/%s", openName)
+                    >= (int)sizeof devPath) {
+                epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
+                              "Serial device path too long");
+                return asynError;
+            }
+            openName = devPath;
+        }
+#endif
+        tty->fd = open(openName, O_RDWR|O_NOCTTY|O_NONBLOCK, 0);
+    }
+    if (tty->fd < 0) {
         epicsSnprintf(pasynUser->errorMessage,pasynUser->errorMessageSize,
                             "%s Can't open  %s",
                                     tty->serialDeviceName, strerror(errno));
