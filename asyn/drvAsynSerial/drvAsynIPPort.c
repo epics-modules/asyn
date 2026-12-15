@@ -35,6 +35,7 @@
  */
 
 #include <string.h>
+#include <errno.h>
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -135,6 +136,23 @@ typedef struct {
 #define FLAG_SO_REUSEPORT               0x8
 #define FLAG_NEED_LOOKUP                0x100
 #define FLAG_DONE_LOOKUP                0x200
+
+#ifdef USE_POLL
+/*
+ * Convert a socket error number (e.g. from SO_ERROR) to a string.
+ * Works with all EPICS Base versions by setting the socket errno
+ * and then using epicsSocketConvertErrnoToString().
+ */
+static void convertSocketErrorToString(char *pBuf, unsigned bufSize, int error)
+{
+#ifdef _WIN32
+    WSASetLastError(error);
+#else
+    errno = error;
+#endif
+    epicsSocketConvertErrnoToString(pBuf, bufSize);
+}
+#endif
 
 #ifdef FAKE_POLL
 /*
@@ -542,6 +560,7 @@ connectIt(void *drvPvt, asynUser *pasynUser)
                 double connectTimeout;
                 int msConnectTimeout;
                 struct pollfd pollfd;
+                int pollResult;
 
                 pasynManager->getAutoConnectTimeout(&connectTimeout);
                 msConnectTimeout = (int)(1000 * connectTimeout);
@@ -552,16 +571,28 @@ connectIt(void *drvPvt, asynUser *pasynUser)
                  * poll() returning 1 is the only case where connect might have been successful.
                  * Otherwise connectResult will remain -1.
                  */
-                if (poll(&pollfd, 1, msConnectTimeout) == 1) {
-                    int so_error;
+                pollResult = poll(&pollfd, 1, msConnectTimeout);
+                if (pollResult == 1) {
+                    int so_error = 0;
                     osiSocklen_t len = sizeof so_error;
 
                     /*
                      * We must verify SO_ERROR to make sure the connection was successful.
+                     * If not, report the real reason for the failure instead of
+                     * the EINPROGRESS returned by the non-blocking connect().
                      */
-                    getsockopt(fd, SOL_SOCKET, SO_ERROR, (void*)&so_error, &len);
-                    if (so_error == 0)
+                    if (getsockopt(fd, SOL_SOCKET, SO_ERROR, (void*)&so_error, &len) < 0)
+                        epicsSocketConvertErrnoToString(sockerrmsg, sizeof(sockerrmsg));
+                    else if (so_error != 0)
+                        convertSocketErrorToString(sockerrmsg, sizeof(sockerrmsg), so_error);
+                    else
                         connectResult = 0;
+                }
+                else if (pollResult == 0) {
+                    convertSocketErrorToString(sockerrmsg, sizeof(sockerrmsg), SOCK_ETIMEDOUT);
+                }
+                else {
+                    epicsSocketConvertErrnoToString(sockerrmsg, sizeof(sockerrmsg));
                 }
             }
         #endif
