@@ -3624,6 +3624,14 @@ extern "C" {static asynStatus drvUserDestroy(void *drvPvt, asynUser *pasynUser)
         return asynDisabled;
     }
 
+    // SyncIO clients cache drvPvt and may disconnect after port destruction.
+    // Consult the surviving registration before using the cached pointer.
+    asynInterface *pinterface = pasynManager->findInterface(pasynUser, asynDrvUserType, 0);
+    if (!pinterface || pinterface->drvPvt != drvPvt) {
+        // The driver is gone; let SyncIO finish releasing its client state.
+        return asynSuccess;
+    }
+
     asynPortDriver *pPvt = (asynPortDriver *)drvPvt;
     asynStatus status;
 
