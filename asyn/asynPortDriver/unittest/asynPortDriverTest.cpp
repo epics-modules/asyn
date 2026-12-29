@@ -167,6 +167,68 @@ void testA(asynPortDriver *portA)
     }
 }
 
+struct LateClientState {
+    int destroyCalls;
+    bool destroyed;
+    LateClientState() : destroyCalls(0), destroyed(false) {}
+};
+
+class LateClientDriver : public asynPortDriver {
+    LateClientState& state_;
+public:
+    LateClientDriver(const char *portName, LateClientState& state)
+        : asynPortDriver(portName, 1, asynDrvUserMask | asynInt32Mask,
+                         asynInt32Mask, ASYN_DESTRUCTIBLE, 0, 0, 0), state_(state)
+    {
+        int parameter;
+        createParam("value", asynParamInt32, &parameter);
+        setIntegerParam(parameter, 42);
+    }
+    virtual ~LateClientDriver() { state_.destroyed = true; }
+    virtual asynStatus drvUserDestroy(asynUser *user)
+    {
+        ++state_.destroyCalls;
+        return asynPortDriver::drvUserDestroy(user);
+    }
+};
+
+void testLateClientDisconnect(const char *portName, bool managerShutdown)
+{
+    testDiag("SyncIO and C++ clients outlive %s shutdown",
+             managerShutdown ? "asynManager" : "explicit driver");
+    LateClientState state;
+    LateClientDriver *driver = new LateClientDriver(portName, state);
+    asynUser *user = 0;
+    epicsInt32 value = 0;
+    testOk1(pasynInt32SyncIO->connect(portName, 0, &user, "value") == asynSuccess);
+    testOk1(pasynInt32SyncIO->read(user, &value, 1.0) == asynSuccess);
+    testOk1(value == 42);
+    testOk1(pasynInt32SyncIO->disconnect(user) == asynSuccess);
+    testOk1(state.destroyCalls == 1);
+
+    testOk1(pasynInt32SyncIO->connect(portName, 0, &user, "value") == asynSuccess);
+    asynInt32Client *client = new asynInt32Client(portName, 0, "value");
+    testOk1(client->read(&value) == asynSuccess);
+    testOk1(value == 42);
+    asynUser *control = pasynManager->createAsynUser(0, 0);
+    testOk1(pasynManager->connectDevice(control, portName, 0) == asynSuccess);
+    if (managerShutdown) {
+        testOk1(pasynManager->shutdownPort(control) == asynSuccess);
+    } else {
+        driver->shutdownPortDriver();
+        delete driver;
+        testPass("Explicit shutdown and deletion completed");
+    }
+    testOk1(state.destroyed);
+    // The SyncIO layer cached a non-NULL drvPvt when it connected. The port
+    // registration is now defunct and that cached pointer must not be used.
+    testOk1(pasynInt32SyncIO->disconnect(user) == asynSuccess);
+    delete client;
+    testPass("C++ client destruction after driver deletion completed");
+    testOk1(state.destroyCalls == 1);
+    testOk1(pasynManager->freeAsynUser(control) == asynSuccess);
+}
+
 } // namespace
 
 static void checkShutdown(const char *portName) {
@@ -196,7 +258,8 @@ MAIN(asynPortDriverTest)
     const int testRuns = 4;
     const int interfaceTests = 14;
     const int additionalTests = 11;
-    testPlan(testsPerRun * testRuns + interfaceTests + additionalTests);
+    const int lateClientTests = 31;
+    testPlan(testsPerRun * testRuns + interfaceTests + additionalTests + lateClientTests);
     interruptAccept=1;
     try {
         {
@@ -253,7 +316,6 @@ MAIN(asynPortDriverTest)
             testOk1(pasynInt32SyncIO->read(intUser, &val, 1.0) == asynSuccess);
 
             pasynManager->shutdownPort(pasynUser);
-            pasynManager->freeAsynUser(pasynUser);
 
             pcommon->report(pcommonIf->drvPvt, stdout, 0);
             testOk1(pcommon->connect(pcommonIf->drvPvt, pasynUser) == asynDisabled);
@@ -263,7 +325,11 @@ MAIN(asynPortDriverTest)
             // Standard interfaces may return either asynDisabled or asynError
             testOk1(pasynInt32SyncIO->readOnce(portName, 0, &val, 1.0, "int32") != asynSuccess);
             testOk1(pasynInt32SyncIO->read(intUser, &val, 1.0) != asynSuccess);
+            testOk1(pasynInt32SyncIO->disconnect(intUser) == asynSuccess);
+            pasynManager->freeAsynUser(pasynUser);
         }
+        testLateClientDisconnect("lateClientManager", true);
+        testLateClientDisconnect("lateClientExplicit", false);
         {
             testDiag("setTraceIOTruncateSize must reject an oversize request, not hang");
             asynUser *pasynUser = pasynManager->createAsynUser(0, 0);
