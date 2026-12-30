@@ -38,7 +38,8 @@ asynPortDriverTest_SRCS += asynPortDriverTest.cpp
 testHarness_SRCS += asynPortDriverTest.cpp
 TESTS += asynPortDriverTest
 
-# These tests call process exit hooks, so keep them out of the IOC test harness.
+# These standalone tests call process exit hooks, so keep them on the host
+# rather than the RTEMS cross-compiler test path or IOC batch harness.
 # taskwdMonitor was added in Base 3.14.10.
 PORT_THREAD_TESTS = asynPortThreadTest
 ifeq ($(EPICS_VERSION).$(EPICS_REVISION),3.14)
@@ -50,10 +51,12 @@ endif
 ifneq ($(EPICS_VERSION).$(EPICS_REVISION),3.14)
 PORT_THREAD_TESTS += asynPortThreadExitTest
 endif
+ifeq ($(T_A),$(EPICS_HOST_ARCH))
 TESTPROD_HOST += $(PORT_THREAD_TESTS)
+TESTS += $(PORT_THREAD_TESTS)
+endif
 asynPortThreadTest_SRCS += asynPortThreadTest.cpp
 asynPortThreadExitTest_SRCS += asynPortThreadExitTest.cpp
-TESTS += $(PORT_THREAD_TESTS)
 
 
 # The testHarness runs all the test programs in a known working order.
