@@ -2052,6 +2052,21 @@ static void destroyPortDriver(void *pvt) {
     if(status != asynSuccess) {
         printf("%s\n", pasynUser->errorMessage);
     }
+    if(pport->attributes & ASYN_MULTIDEVICE) {
+        /* Preserve device-zero shutdown above: asynPortDriver registers its
+         * destruction callback there. That does not make the shared port
+         * defunct, even when device zero was already shut down. Shut down the
+         * whole port before waiting for its worker to retire.
+         */
+        status = pasynManager->disconnect(pasynUser);
+        if(status == asynSuccess)
+            status = pasynManager->connectDevice(pasynUser, pport->portName, -1);
+        if(status == asynSuccess)
+            status = pasynManager->shutdownPort(pasynUser);
+        if(status != asynSuccess) {
+            printf("%s\n", pasynUser->errorMessage);
+        }
+    }
     status = pasynManager->freeAsynUser(pasynUser);
     if(status != asynSuccess) {
         printf("%s\n", pasynUser->errorMessage);

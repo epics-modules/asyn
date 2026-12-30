@@ -20,7 +20,12 @@ on a local integration branch for application testing.
 exercise watchdog initialization versus exit-hook ordering. It then exits with
 an active callback and six ports that have not processed a request, checks
 thread-exit notifications, and repeats exit cleanup and late manager cleanup.
-Its startup hook and state live for the standalone test process.
+Coverage includes a multi-device driver and a manager-only multi-device port
+whose device zero was already shut down. Exit cleanup must preserve the driver's
+device-zero destruction notification, then make the whole port defunct before
+waiting for its shared worker. Another device still runs before process exit,
+and late requests are rejected after whole-port cleanup. Its startup hook and
+state live for the standalone test process.
 
 These programs call `epicsExitCallAtExits()` and must run in separate host test
 processes, rather than the IOC batch harness. The monitor test needs Base
