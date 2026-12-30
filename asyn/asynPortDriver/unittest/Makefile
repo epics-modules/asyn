@@ -38,6 +38,23 @@ asynPortDriverTest_SRCS += asynPortDriverTest.cpp
 testHarness_SRCS += asynPortDriverTest.cpp
 TESTS += asynPortDriverTest
 
+# These tests call process exit hooks, so keep them out of the IOC test harness.
+# taskwdMonitor was added in Base 3.14.10.
+PORT_THREAD_TESTS = asynPortThreadTest
+ifeq ($(EPICS_VERSION).$(EPICS_REVISION),3.14)
+ifneq ($(filter $(EPICS_MODIFICATION),0 1 2 3 4 5 6 7 8 9),)
+PORT_THREAD_TESTS =
+endif
+endif
+# Startup thread hooks used by the exit-order test require Base 3.15 or later.
+ifneq ($(EPICS_VERSION).$(EPICS_REVISION),3.14)
+PORT_THREAD_TESTS += asynPortThreadExitTest
+endif
+TESTPROD_HOST += $(PORT_THREAD_TESTS)
+asynPortThreadTest_SRCS += asynPortThreadTest.cpp
+asynPortThreadExitTest_SRCS += asynPortThreadExitTest.cpp
+TESTS += $(PORT_THREAD_TESTS)
+
 
 # The testHarness runs all the test programs in a known working order.
 testHarness_SRCS += asynRunPortDriverTests.c

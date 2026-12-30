@@ -216,6 +216,7 @@ struct port {
     BOOL          queueStateChange;
     epicsEventId  notifyPortThread;
     epicsThreadId threadid;
+    epicsEventId  portThreadExit; /* allocated only while exit hook waits */
     userPvt       *pblockProcessHolder;
     /* following are for portConnect */
     asynUser      *pconnectUser;
@@ -805,12 +806,13 @@ static void portThread(port *pport)
     while(1) {
         epicsEventMustWait(pport->notifyPortThread);
         epicsMutexMustLock(pport->asynManagerLock);
+        if(pport->dpc.defunct) break;
         if(!pport->dpc.enabled) {
             epicsMutexUnlock(pport->asynManagerLock);
             continue;
         }
         /*Process ALL connect/disconnect requests first*/
-        while((puserPvt = (userPvt *)ellFirst(
+        while(!pport->dpc.defunct && (puserPvt = (userPvt *)ellFirst(
         &pport->queueList[asynQueuePriorityConnect]))) {
             asynStatus status = asynSuccess;
 
@@ -855,13 +857,14 @@ static void portThread(port *pport)
                 epicsMutexUnlock(pasynBase->lock);
             }
         }
+        if(pport->dpc.defunct) break;
         if(!pport->dpc.connected) {
             if(!autoConnectDevice(pport,0)) {
                 epicsMutexUnlock(pport->asynManagerLock);
                 continue; /*while (1); */
             }
         }
-        while(1) {
+        while(!pport->dpc.defunct) {
             int i;
             dpCommon *pdpCommon = 0;
             asynStatus status = asynSuccess;
@@ -878,7 +881,7 @@ static void portThread(port *pport)
                     if(!pdpCommon->connected) {
                         autoConnectDevice(pdpCommon->pport,
                             pdpCommon->pdevice);
-                        if(pport->queueStateChange) {
+                        if(pport->dpc.defunct || pport->queueStateChange) {
                             puserPvt = 0;
                             break;
                         }
@@ -945,6 +948,16 @@ static void portThread(port *pport)
         }
         epicsMutexUnlock(pport->asynManagerLock);
     }
+    epicsMutexUnlock(pport->asynManagerLock);
+    /* No more callbacks can start on a defunct port. Keep the manager state,
+     * queues and locks for late clients, but retire this worker and its watch.
+     * Active callbacks have completed their normal cancellation/free epilogue.
+     */
+    taskwdRemove(epicsThreadGetIdSelf());
+    epicsMutexMustLock(pport->asynManagerLock);
+    pport->threadid = 0;
+    if(pport->portThreadExit) epicsEventSignal(pport->portThreadExit);
+    epicsMutexUnlock(pport->asynManagerLock);
 }
 static void queueLockPortCallback(asynUser *pasynUser)
 {
@@ -2025,10 +2038,11 @@ static asynStatus getPortName(asynUser *pasynUser,const char **pportName)
     return asynSuccess;
 }
 
-static void destroyPortDriver(void *portName) {
+static void destroyPortDriver(void *pvt) {
+    port *pport = (port *)pvt;
     asynStatus status;
     asynUser *pasynUser = pasynManager->createAsynUser(0, 0);
-    status = pasynManager->connectDevice(pasynUser, portName, 0);
+    status = pasynManager->connectDevice(pasynUser, pport->portName, 0);
     if(status != asynSuccess) {
         printf("%s\n", pasynUser->errorMessage);
         pasynManager->freeAsynUser(pasynUser);
@@ -2042,6 +2056,21 @@ static void destroyPortDriver(void *portName) {
     if(status != asynSuccess) {
         printf("%s\n", pasynUser->errorMessage);
     }
+    /* Only process exit waits for retirement. Waiting in shutdownPort() could
+     * deadlock a callback shutting down its own port, or a caller holding a
+     * lock needed by the active callback. Ensure taskwdRemove() finishes before
+     * Base's watchdog exit hook destroys its allocator pool.
+     */
+    epicsMutexMustLock(pport->asynManagerLock);
+    if(pport->threadid && pport->threadid != epicsThreadGetIdSelf()) {
+        pport->portThreadExit = epicsEventMustCreate(epicsEventEmpty);
+        epicsMutexUnlock(pport->asynManagerLock);
+        epicsEventMustWait(pport->portThreadExit);
+        epicsMutexMustLock(pport->asynManagerLock);
+        epicsEventDestroy(pport->portThreadExit);
+        pport->portThreadExit = 0;
+    }
+    epicsMutexUnlock(pport->asynManagerLock);
 }
 
 static asynStatus registerPort(const char *portName,
@@ -2072,6 +2101,10 @@ static asynStatus registerPort(const char *portName,
     ellInit(&pport->deviceList);
     ellInit(&pport->interfaceList);
     if((attributes&ASYN_CANBLOCK)) {
+        /* Exit hooks run in reverse order. Initialize taskwd before installing
+         * the driver's hook, even if the new worker has not run yet.
+         */
+        taskwdInit();
         for(i=0; i<NUMBER_QUEUE_PRIORITIES; i++) ellInit(&pport->queueList[i]);
         pport->notifyPortThread = epicsEventMustCreate(epicsEventEmpty);
         priority = priority ? priority : epicsThreadPriorityMedium;
@@ -2096,7 +2129,7 @@ static asynStatus registerPort(const char *portName,
     ellAdd(&pasynBase->asynPortList,&pport->node);
     epicsMutexUnlock(pasynBase->lock);
     if (attributes & ASYN_DESTRUCTIBLE) {
-        epicsAtExit(destroyPortDriver, (void *)pport->portName);
+        epicsAtExit(destroyPortDriver, pport);
     }
     return asynSuccess;
 }

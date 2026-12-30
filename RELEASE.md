@@ -1,5 +1,12 @@
 # asynDriver: Release Notes
 
+## Unreleased
+
+- Retire the CANBLOCK port worker after whole-port shutdown of a destructible
+  port. The worker finishes its active callback and removes its watchdog
+  registration. Manager records remain available for late client cleanup.
+  Process exit waits for this retirement before Base watchdog cleanup.
+
 ## Release 4-46 (July 20, 2026)
 - devVxi11
   - Make VXI11 support (for VISA systems) optional.
